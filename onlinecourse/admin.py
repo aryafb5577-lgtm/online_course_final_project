@@ -1,7 +1,15 @@
+
 from django.contrib import admin
 
-# The rubric asks for these seven imported model classes.
-from .models import Choice, Course, Instructor, Learner, Lesson, Question, Submission
+from .models import (
+    Choice,
+    Course,
+    Instructor,
+    Learner,
+    Lesson,
+    Question,
+    Submission,
+)
 
 
 class ChoiceInline(admin.StackedInline):
@@ -34,8 +42,18 @@ class LessonAdmin(admin.ModelAdmin):
 
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
-    list_display = ("text", "course", "grade")
+    list_display = ("question_text", "course", "grade")
     list_filter = ("course",)
+    search_fields = ("question_text",)
+
+
+class ChoiceAdmin(admin.ModelAdmin):
+    list_display = ("choice_text", "question", "is_correct")
+    list_filter = ("is_correct",)
+
+
+class SubmissionAdmin(admin.ModelAdmin):
+    list_display = ("id", "enrollment", "created_at")
 
 
 admin.site.register(Course, CourseAdmin)
@@ -43,9 +61,11 @@ admin.site.register(Lesson, LessonAdmin)
 admin.site.register(Instructor)
 admin.site.register(Learner)
 admin.site.register(Question, QuestionAdmin)
-admin.site.register(Choice)
-admin.site.register(Submission)
+admin.site.register(Choice, ChoiceAdmin)
+admin.site.register(Submission, SubmissionAdmin)
+
 
 admin.site.site_header = "Online Course Administration"
 admin.site.site_title = "Online Course Admin"
 admin.site.index_title = "Course management"
+
